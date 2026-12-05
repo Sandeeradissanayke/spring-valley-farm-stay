@@ -1,0 +1,8 @@
+# macOS
+.DS_Store
+
+# Backup folders
+img_backup/
+
+# Editor files
+.vscode/
