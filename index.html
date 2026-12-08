@@ -593,77 +593,88 @@
 <section class="features-section" id="features"></section>
 
 
-<!-- NEW FEATURE CARDS -->
 
-<div class="row g-4 mt-3">
+<!-- NEW EXPERIENCES SECTION -->
 
-    <!-- WILDLIFE VISIT -->
-    <div class="col-lg-4 col-md-6">
-        <div class="card feature-card new-feature-card wildlife-card">
-            <div class="image-wrapper">
-                <img src="img/pic1.JPG" alt="Wildlife Visit">
+<section class="experiences-section">
+    <div class="container">
 
-                <div class="feature-icon">
-                    <i class="bi bi-binoculars-fill"></i>
+        <!-- 1. WILDLIFE VISIT -->
+        <div class="row experience-row align-items-center new-feature-card wildlife-card">
+
+            <div class="col-md-6">
+                <div class="experience-image">
+                    <img src="img/pic1.JPG" alt="Wildlife Visit">
                 </div>
             </div>
 
-            <div class="card-body">
-                <h3 class="feature-title">Wildlife Visit</h3>
-                <p class="feature-text">
-                    Discover the beauty of wildlife and enjoy
-                    unforgettable moments surrounded by nature.
-                </p>
-            </div>
-        </div>
-    </div>
-
-
-    <!-- KAYAKING -->
-    <div class="col-lg-4 col-md-6">
-        <div class="card feature-card new-feature-card kayaking-card">
-            <div class="image-wrapper">
-                <img src="img/pic2.JPG" alt="Kayaking">
-
-                <div class="feature-icon">
-                    <i class="bi bi-water"></i>
+            <div class="col-md-6">
+                <div class="experience-content">
+                    <span class="experience-number">01</span>
+                    <h3>Wildlife Visit</h3>
+                    <p>
+                        Discover the beauty of wildlife and enjoy
+                        unforgettable moments surrounded by nature.
+                        Experience the peaceful atmosphere of the
+                        natural environment.
+                    </p>
                 </div>
             </div>
 
-            <div class="card-body">
-                <h3 class="feature-title">Kayaking</h3>
-                <p class="feature-text">
-                    Enjoy a peaceful kayaking adventure and
-                    experience the beauty of the water.
-                </p>
-            </div>
         </div>
-    </div>
 
 
-    <!-- TREE HOUSE -->
-    <div class="col-lg-4 col-md-6">
-        <div class="card feature-card new-feature-card treehouse-card">
-            <div class="image-wrapper">
-                <img src="img/pic3.JPG" alt="Tree House Experience">
+        <!-- 2. KAYAKING -->
+        <div class="row experience-row align-items-center flex-md-row-reverse new-feature-card kayaking-card">
 
-                <div class="feature-icon">
-                    <i class="bi bi-house-heart-fill"></i>
+            <div class="col-md-6">
+                <div class="experience-image">
+                    <img src="img/pic2.JPG" alt="Kayaking">
                 </div>
             </div>
 
-            <div class="card-body">
-                <h3 class="feature-title">Tree House Experience</h3>
-                <p class="feature-text">
-                    Experience a unique stay in a tree house
-                    surrounded by beautiful natural landscapes.
-                </p>
+            <div class="col-md-6">
+                <div class="experience-content">
+                    <span class="experience-number">02</span>
+                    <h3>Kayaking</h3>
+                    <p>
+                        Enjoy a relaxing kayaking adventure and
+                        explore the beauty of the water.
+                        Create wonderful memories while experiencing
+                        the peaceful surroundings.
+                    </p>
+                </div>
             </div>
+
         </div>
+
+
+        <!-- 3. TREE HOUSE EXPERIENCE -->
+        <div class="row experience-row align-items-center new-feature-card treehouse-card">
+
+            <div class="col-md-6">
+                <div class="experience-image">
+                    <img src="img/pic3.JPG" alt="Tree House Experience">
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="experience-content">
+                    <span class="experience-number">03</span>
+                    <h3>Tree House Experience</h3>
+                    <p>
+                        Experience a unique stay in a tree house
+                        surrounded by beautiful natural landscapes.
+                        Escape from everyday life and enjoy a
+                        peaceful connection with nature.
+                    </p>
+                </div>
+            </div>
+
+        </div>
+
     </div>
-
-</div>
-
+</section>
 
 
 
@@ -731,10 +742,13 @@
 </section>
 
 
+
 <script>
 document.addEventListener("DOMContentLoaded", function () {
 
-    const cards = document.querySelectorAll(".new-feature-card");
+    const cards = document.querySelectorAll(
+        ".experiences-section .new-feature-card"
+    );
 
     const observer = new IntersectionObserver((entries) => {
 
@@ -757,6 +771,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
 });
 </script>
+
 
 
 
