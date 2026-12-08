@@ -593,6 +593,79 @@
 <section class="features-section" id="features"></section>
 
 
+<!-- NEW FEATURE CARDS -->
+
+<div class="row g-4 mt-3">
+
+    <!-- WILDLIFE VISIT -->
+    <div class="col-lg-4 col-md-6">
+        <div class="card feature-card new-feature-card wildlife-card">
+            <div class="image-wrapper">
+                <img src="img/pic1.JPG" alt="Wildlife Visit">
+
+                <div class="feature-icon">
+                    <i class="bi bi-binoculars-fill"></i>
+                </div>
+            </div>
+
+            <div class="card-body">
+                <h3 class="feature-title">Wildlife Visit</h3>
+                <p class="feature-text">
+                    Discover the beauty of wildlife and enjoy
+                    unforgettable moments surrounded by nature.
+                </p>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- KAYAKING -->
+    <div class="col-lg-4 col-md-6">
+        <div class="card feature-card new-feature-card kayaking-card">
+            <div class="image-wrapper">
+                <img src="img/pic2.JPG" alt="Kayaking">
+
+                <div class="feature-icon">
+                    <i class="bi bi-water"></i>
+                </div>
+            </div>
+
+            <div class="card-body">
+                <h3 class="feature-title">Kayaking</h3>
+                <p class="feature-text">
+                    Enjoy a peaceful kayaking adventure and
+                    experience the beauty of the water.
+                </p>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- TREE HOUSE -->
+    <div class="col-lg-4 col-md-6">
+        <div class="card feature-card new-feature-card treehouse-card">
+            <div class="image-wrapper">
+                <img src="img/pic3.JPG" alt="Tree House Experience">
+
+                <div class="feature-icon">
+                    <i class="bi bi-house-heart-fill"></i>
+                </div>
+            </div>
+
+            <div class="card-body">
+                <h3 class="feature-title">Tree House Experience</h3>
+                <p class="feature-text">
+                    Experience a unique stay in a tree house
+                    surrounded by beautiful natural landscapes.
+                </p>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+
+
 
 <!-- =====================================================
      BOOTSTRAP JAVASCRIPT
@@ -656,6 +729,35 @@
         </div>
             </div>
 </section>
+
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const cards = document.querySelectorAll(".new-feature-card");
+
+    const observer = new IntersectionObserver((entries) => {
+
+        entries.forEach((entry) => {
+
+            if (entry.isIntersecting) {
+                entry.target.classList.add("show-card");
+                observer.unobserve(entry.target);
+            }
+
+        });
+
+    }, {
+        threshold: 0.15
+    });
+
+    cards.forEach((card) => {
+        observer.observe(card);
+    });
+
+});
+</script>
+
 
 
 </body>
