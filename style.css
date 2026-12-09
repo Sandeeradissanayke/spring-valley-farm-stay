@@ -750,16 +750,49 @@
 ================================================= */
 
 .experiences-section {
+    --exp-green: #198754;
+    --exp-green-dark: #2f4f3a;
+    --exp-text: #6c757d;
+    --exp-bg: #f8faf8;
+    --exp-radius: 20px;
+    --exp-shadow: 0 8px 28px rgba(0, 0, 0, 0.06);
+    --exp-shadow-hover: 0 16px 38px rgba(0, 0, 0, 0.12);
+
     padding: 70px 0;
-    background-color: #f8faf8;
+    background-color: var(--exp-bg);
 }
+
+/* Section heading */
+
+.experiences-header {
+    text-align: center;
+    max-width: 600px;
+    margin: 0 auto 55px;
+}
+
+.experiences-header h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 38px;
+    font-weight: 600;
+    color: var(--exp-green-dark);
+    margin-bottom: 12px;
+}
+
+.experiences-header p {
+    font-family: 'Poppins', sans-serif;
+    font-size: 16px;
+    color: var(--exp-text);
+    margin: 0;
+}
+
+/* Card */
 
 .experience-row {
     margin-bottom: 70px;
     background: #ffffff;
-    border-radius: 20px;
+    border-radius: var(--exp-radius);
     overflow: hidden;
-    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.06);
+    box-shadow: var(--exp-shadow);
     transition: box-shadow 0.4s ease;
 }
 
@@ -767,15 +800,13 @@
     margin-bottom: 0;
 }
 
-.experience-row:hover {
-    box-shadow: 0 16px 38px rgba(0, 0, 0, 0.12);
-}
-
-/* EXPERIENCE IMAGE */
+/* Image */
 
 .experience-image {
     height: 380px;
+    margin: 0;
     overflow: hidden;
+    background-color: #e9efe9; /* placeholder while the image loads */
 }
 
 .experience-image img {
@@ -786,11 +817,7 @@
     transition: transform 0.7s ease;
 }
 
-.experience-row:hover .experience-image img {
-    transform: scale(1.07);
-}
-
-/* EXPERIENCE CONTENT */
+/* Content */
 
 .experience-content {
     padding: 45px;
@@ -798,10 +825,11 @@
 
 .experience-number {
     display: inline-block;
-    color: #198754;
+    color: var(--exp-green);
     font-family: 'Playfair Display', serif;
     font-size: 18px;
     font-weight: 600;
+    letter-spacing: 1px;
     margin-bottom: 15px;
 }
 
@@ -809,7 +837,7 @@
     font-family: 'Playfair Display', serif;
     font-size: 32px;
     font-weight: 600;
-    color: #2f4f3a;
+    color: var(--exp-green-dark);
     margin-bottom: 20px;
 }
 
@@ -817,8 +845,27 @@
     font-family: 'Poppins', sans-serif;
     font-size: 15px;
     line-height: 1.9;
-    color: #6c757d;
+    color: var(--exp-text);
     margin-bottom: 0;
+}
+
+/* Hover effects only on devices that support hover
+   (avoids "sticky" hover on touch screens) */
+
+@media (hover: hover) {
+    .experience-row:hover {
+        box-shadow: var(--exp-shadow-hover);
+    }
+
+    .experience-row:hover .experience-image img {
+        transform: scale(1.07);
+    }
+}
+
+/* Keyboard users get the same visual feedback */
+
+.experience-row:focus-within {
+    box-shadow: var(--exp-shadow-hover);
 }
 
 
@@ -833,11 +880,13 @@
         opacity 0.8s ease,
         transform 0.8s ease,
         box-shadow 0.4s ease;
+    will-change: opacity, transform;
 }
 
 .experiences-section .new-feature-card.show-card {
     opacity: 1;
     transform: translateY(0);
+    will-change: auto;
 }
 
 
@@ -846,6 +895,10 @@
 ================================================= */
 
 @media (max-width: 992px) {
+
+    .experiences-header h2 {
+        font-size: 32px;
+    }
 
     .experience-image {
         height: 320px;
@@ -868,7 +921,15 @@
 @media (max-width: 768px) {
 
     .experiences-section {
-        padding: 45px 15px;
+        padding: 45px 0;
+    }
+
+    .experiences-header {
+        margin-bottom: 35px;
+    }
+
+    .experiences-header h2 {
+        font-size: 28px;
     }
 
     .experience-row {
@@ -893,7 +954,9 @@
 }
 
 
-/* REDUCED MOTION */
+/* =================================================
+   REDUCED MOTION
+================================================= */
 
 @media (prefers-reduced-motion: reduce) {
 
@@ -901,9 +964,14 @@
         opacity: 1;
         transform: none;
         transition: none;
+        will-change: auto;
     }
 
     .experience-image img {
         transition: none;
+    }
+
+    .experience-row:hover .experience-image img {
+        transform: none;
     }
 }

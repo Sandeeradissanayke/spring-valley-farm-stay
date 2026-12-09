@@ -594,23 +594,33 @@
 
 
 
-<!-- NEW EXPERIENCES SECTION -->
-
-<section class="experiences-section">
+<!-- EXPERIENCES SECTION -->
+<section class="experiences-section" aria-labelledby="experiences-title">
     <div class="container">
 
+        <header class="experiences-header">
+            <h2 id="experiences-title">Our Experiences</h2>
+            <p>Unforgettable moments in the heart of nature.</p>
+        </header>
+
         <!-- 1. WILDLIFE VISIT -->
-        <div class="row experience-row align-items-center new-feature-card wildlife-card">
+        <article class="row g-0 experience-row align-items-center new-feature-card wildlife-card">
 
             <div class="col-md-6">
-                <div class="experience-image">
-                    <img src="img/pic1.JPG" alt="Wildlife Visit">
-                </div>
+                <figure class="experience-image">
+                    <img
+                        src="img/pic1.JPG"
+                        alt="Wildlife in its natural habitat during a guided visit"
+                        width="800"
+                        height="600"
+                        loading="lazy"
+                        decoding="async">
+                </figure>
             </div>
 
             <div class="col-md-6">
                 <div class="experience-content">
-                    <span class="experience-number">01</span>
+                    <span class="experience-number" aria-hidden="true">01</span>
                     <h3>Wildlife Visit</h3>
                     <p>
                         Discover the beauty of wildlife and enjoy
@@ -621,21 +631,26 @@
                 </div>
             </div>
 
-        </div>
-
+        </article>
 
         <!-- 2. KAYAKING -->
-        <div class="row experience-row align-items-center flex-md-row-reverse new-feature-card kayaking-card">
+        <article class="row g-0 experience-row align-items-center flex-md-row-reverse new-feature-card kayaking-card">
 
             <div class="col-md-6">
-                <div class="experience-image">
-                    <img src="img/pic2.JPG" alt="Kayaking">
-                </div>
+                <figure class="experience-image">
+                    <img
+                        src="img/pic2.JPG"
+                        alt="Kayaks gliding across calm water"
+                        width="800"
+                        height="600"
+                        loading="lazy"
+                        decoding="async">
+                </figure>
             </div>
 
             <div class="col-md-6">
                 <div class="experience-content">
-                    <span class="experience-number">02</span>
+                    <span class="experience-number" aria-hidden="true">02</span>
                     <h3>Kayaking</h3>
                     <p>
                         Enjoy a relaxing kayaking adventure and
@@ -646,21 +661,26 @@
                 </div>
             </div>
 
-        </div>
-
+        </article>
 
         <!-- 3. TREE HOUSE EXPERIENCE -->
-        <div class="row experience-row align-items-center new-feature-card treehouse-card">
+        <article class="row g-0 experience-row align-items-center new-feature-card treehouse-card">
 
             <div class="col-md-6">
-                <div class="experience-image">
-                    <img src="img/pic3.JPG" alt="Tree House Experience">
-                </div>
+                <figure class="experience-image">
+                    <img
+                        src="img/pic3.JPG"
+                        alt="A tree house surrounded by lush greenery"
+                        width="800"
+                        height="600"
+                        loading="lazy"
+                        decoding="async">
+                </figure>
             </div>
 
             <div class="col-md-6">
                 <div class="experience-content">
-                    <span class="experience-number">03</span>
+                    <span class="experience-number" aria-hidden="true">03</span>
                     <h3>Tree House Experience</h3>
                     <p>
                         Experience a unique stay in a tree house
@@ -671,10 +691,20 @@
                 </div>
             </div>
 
-        </div>
+        </article>
 
     </div>
 </section>
+
+<!-- If JavaScript is disabled, keep the cards visible -->
+<noscript>
+    <style>
+        .experiences-section .new-feature-card {
+            opacity: 1;
+            transform: none;
+        }
+    </style>
+</noscript>
 
 
 
@@ -744,31 +774,44 @@
 
 
 <script>
-document.addEventListener("DOMContentLoaded", function () {
+document.addEventListener("DOMContentLoaded", () => {
+    "use strict";
 
     const cards = document.querySelectorAll(
         ".experiences-section .new-feature-card"
     );
 
-    const observer = new IntersectionObserver((entries) => {
+    if (!cards.length) return;
 
-        entries.forEach((entry) => {
+    const showCard = (card) => card.classList.add("show-card");
 
-            if (entry.isIntersecting) {
-                entry.target.classList.add("show-card");
-                observer.unobserve(entry.target);
-            }
+    // Show everything immediately if the visitor prefers reduced motion
+    // or the browser doesn't support IntersectionObserver
+    const prefersReducedMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+    ).matches;
 
-        });
+    if (prefersReducedMotion || !("IntersectionObserver" in window)) {
+        cards.forEach(showCard);
+        return;
+    }
 
-    }, {
-        threshold: 0.15
-    });
+    const observer = new IntersectionObserver(
+        (entries, obs) => {
+            entries.forEach((entry) => {
+                if (!entry.isIntersecting) return;
 
-    cards.forEach((card) => {
-        observer.observe(card);
-    });
+                showCard(entry.target);
+                obs.unobserve(entry.target);
+            });
+        },
+        {
+            threshold: 0.15,
+            rootMargin: "0px 0px -40px 0px"
+        }
+    );
 
+    cards.forEach((card) => observer.observe(card));
 });
 </script>
 
